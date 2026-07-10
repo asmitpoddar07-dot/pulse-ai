@@ -1,0 +1,12 @@
+import { AnimatePresence } from 'framer-motion'
+import { Routes, Route, useLocation } from 'react-router-dom'
+import Landing from './pages/Landing'
+import Login from './pages/Login'
+import Dashboard from './pages/Dashboard'
+import Tasks from './pages/Tasks'
+import Analytics from './pages/Analytics'
+import Calendar from './pages/Calendar'
+import Settings from './pages/Settings'
+import NotFound from './pages/NotFound'
+import AppLayout from './layouts/AppLayout'
+export default function App(){ const location=useLocation(); return <AnimatePresence mode="wait"><Routes location={location} key={location.pathname}><Route path="/" element={<Landing/>}/><Route path="/login" element={<Login/>}/><Route element={<AppLayout/>}><Route path="/dashboard" element={<Dashboard/>}/><Route path="/tasks" element={<Tasks/>}/><Route path="/analytics" element={<Analytics/>}/><Route path="/calendar" element={<Calendar/>}/><Route path="/settings" element={<Settings/>}/></Route><Route path="*" element={<NotFound/>}/></Routes></AnimatePresence> }
